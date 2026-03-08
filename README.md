@@ -46,3 +46,185 @@ Calculates position size based on:
 - Built with Streamlit
 - Sidebar configuration controls
 - Real-time analytics display
+
+---
+
+## System Architecture 
+<img width="2081" height="2358" alt="System Architecture - visual selection" src="https://github.com/user-attachments/assets/53546965-0dae-495d-8cfd-74ec89e58282" />
+
+---
+
+## Project Structure
+```bash
+Alpha-Quant-Terminal
+│
+├── app.py                     # Main Streamlit application
+├── requirements.txt           # Python dependencies
+├── run.bat                    # Windows startup script
+│
+├── components
+│   └── chart.py               # Candlestick chart visualization
+│
+├── services
+│   ├── scanner.py             # Market data scanner and signal generator
+│   ├── sentiment.py           # News retrieval and sentiment analysis
+│   ├── risk.py                # Risk management and position sizing
+│   └── execution.py           # Trade execution logic
+│
+├── utils
+│   └── db.py                  # Database connection utilities
+│
+├── scan_job.py                # Scheduled scanning task
+│
+├── install_ta.py              # Technical analysis dependency installer
+└── download_ta.py             # Script for downloading TA libraries
+```
+---
+
+## Installation
+
+### Clone the Repository
+```bash
+git clone https://github.com/yourusername/alpha-quant-terminal.git
+cd alpha-quant-terminal
+```
+### Create a Virtual Environment
+```bash
+python -m venv venv
+```
+Activate the environment.
+
+Linux or Mac:
+```bash
+source venv/bin/activate
+```
+Windows:
+```bash
+venv\Scripts\activate
+```
+### Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+---
+
+## Environment Configuration
+
+Create a .env file in the project root.
+```bash
+Example:
+
+SUPABASE_URL=your_database_url
+SUPABASE_KEY=your_api_key
+GOOGLE_API_KEY=your_generative_ai_key
+```
+
+These variables are loaded using python-dotenv.
+
+---
+
+## Running the Application
+
+### Start the Streamlit server:
+```bash
+streamlit run app.py
+```
+### Open the dashboard in your browser:
+```bash
+http://localhost:8501
+```
+---
+
+## How to use
+1. Launch the Streamlit dashboard
+2. Configure trading parameters in the sidebar
+3. Account size
+4. Risk percentage
+5. Select tickers to analyze
+6. Review generated signals
+7. Analyze charts and sentiment
+8. Determine trade position sizes
+
+--- 
+
+## Key Modules
+### QuantScanner
+Located in:
+```bash
+services/scanner.py
+```
+#### Responsibilities:
+- Download historical price data using yfinance
+- Process technical indicators
+- Generate trading signals
+
+### Sentiment Engine
+Located in:
+```bash
+services/sentiment.py
+```
+#### Responsibilities:
+- Retrieve recent news articles
+- Perform AI-driven sentiment analysis
+- Output bullish or bearish sentiment indicators
+
+### Risk Engine
+Located in:
+```bash
+services/risk.py
+```
+#### Responsibilities:
+- Calculate position size
+- Manage risk per trade
+- Prevent overexposure
+
+### Chart Renderer
+Located in:
+```bash
+components/chart.py
+```
+#### Responsibilities:
+- Generate candlestick charts
+- Display price data interactively
+- Integrate with Streamlit UI
+
+### Scheduled Market Scanning
+The file:
+```bash
+scan_job.py
+```
+can be used to run automated scans periodically. This allows the platform to identify signals continuously without manual interaction.
+#### Possible integrations include:
+- Cron jobs
+- Task schedulers
+- Cloud functions
+
+---  
+
+## Dependencies
+Key libraries used in this project:
+- streamlit
+- pandas
+- yfinance
+- plotly
+- supabase
+- google-generativeai
+- python-dotenv
+
+---
+
+## Future Improvements
+- Potential enhancements for the platform include:
+- Portfolio tracking
+- Backtesting engine
+- Live broker integration
+- Advanced technical indicators
+- Strategy builder
+- Multi-asset support
+- Real-time market data feeds
+
+--- 
+
+## Disclaimer
+This project is for educational and research purposes only. It does not constitute financial advice. Trading financial markets involves risk, and users should conduct their own research before making investment decisions.
+
