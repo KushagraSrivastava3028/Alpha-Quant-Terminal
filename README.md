@@ -83,12 +83,12 @@ Alpha-Quant-Terminal
 
 ## Installation
 
-### Clone the Repository
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/yourusername/alpha-quant-terminal.git
 cd alpha-quant-terminal
 ```
-### Create a Virtual Environment
+### 2. Create a Virtual Environment
 ```bash
 python -m venv venv
 ```
@@ -102,7 +102,7 @@ Windows:
 ```bash
 venv\Scripts\activate
 ```
-### Install Dependencies
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
@@ -125,11 +125,11 @@ These variables are loaded using python-dotenv.
 
 ## Running the Application
 
-### Start the Streamlit server:
+### 1. Start the Streamlit server:
 ```bash
 streamlit run app.py
 ```
-### Open the dashboard in your browser:
+### 2. Open the dashboard in your browser:
 ```bash
 http://localhost:8501
 ```
@@ -148,7 +148,7 @@ http://localhost:8501
 --- 
 
 ## Key Modules
-### QuantScanner
+### 1. QuantScanner
 Located in:
 ```bash
 services/scanner.py
@@ -158,7 +158,7 @@ services/scanner.py
 - Process technical indicators
 - Generate trading signals
 
-### Sentiment Engine
+### 2. Sentiment Engine
 Located in:
 ```bash
 services/sentiment.py
@@ -168,7 +168,7 @@ services/sentiment.py
 - Perform AI-driven sentiment analysis
 - Output bullish or bearish sentiment indicators
 
-### Risk Engine
+### 3. Risk Engine
 Located in:
 ```bash
 services/risk.py
@@ -178,7 +178,7 @@ services/risk.py
 - Manage risk per trade
 - Prevent overexposure
 
-### Chart Renderer
+### 4. Chart Renderer
 Located in:
 ```bash
 components/chart.py
@@ -188,7 +188,7 @@ components/chart.py
 - Display price data interactively
 - Integrate with Streamlit UI
 
-### Scheduled Market Scanning
+### 5. Scheduled Market Scanning
 The file:
 ```bash
 scan_job.py
