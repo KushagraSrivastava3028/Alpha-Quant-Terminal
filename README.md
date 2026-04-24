@@ -85,7 +85,7 @@ Alpha-Quant-Terminal
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/alpha-quant-terminal.git
+git clone https://github.com/KushagarSrivastava3028/alpha-quant-terminal.git
 cd alpha-quant-terminal
 ```
 ### 2. Create a Virtual Environment
